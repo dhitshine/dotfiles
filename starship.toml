@@ -1,0 +1,91 @@
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+$username [on](bold red) $custom [in](bold red) $directory$c$cpp$python$rust$git_branch$shell\
+$package\
+$battery\
+$cmd_duration
+$character"""
+
+add_newline = true
+
+[character]
+success_symbol = "[ ❯](bold green)"
+error_symbol = "[✗](bold red)"
+
+[custom.hard]
+command = 'printf "%s" "Vivobook"'
+format = "[$output](bold yellow)"
+shell = ["bash", "--noprofile", "--norc"]
+when = "true"
+description = "Shows your hardware model"
+
+[package]
+disabled = true
+
+[c]
+format = "[via](bold red) [$name $version]($style) "
+
+[cpp]
+disabled = false
+format = "[via](bold red) [$name $version]($style) "
+
+[cmd_duration]
+min_time = 500
+format = "[took](bold red) [$duration](bold yellow)"
+
+[python]
+symbol = "🐍 "
+format = '[via](bold red) [${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)'
+pyenv_version_name = true
+
+[shell]
+fish_indicator = " 󰈺 "
+zsh_indicator = ""
+powershell_indicator = "_"
+unknown_indicator = "_"
+style = "cyan bold"
+disabled = false
+
+[rust]
+format = "via [⚙️ $version](red bold)"
+
+[battery]
+full_symbol = "🔋 "
+charging_symbol = "⚡️ "
+discharging_symbol = "💀 "
+
+[username]
+style_user = "yellow bold"
+style_root = "black bold"
+format = "[$user]($style)"
+disabled = false
+show_always = true
+
+[git_branch]
+symbol = '󰘬 '
+format = '[on](bold red) [$symbol$branch(:$remote_branch)]($style) '
+
+[git_status]
+conflicted = '🏳'
+ahead = '🏎💨'
+behind = '😰'
+diverged = '😵'
+up_to_date = '✓'
+untracked = '🤷'
+stashed = '📦'
+modified = '📝'
+staged = '[++\($count\)](green)'
+renamed = '👅'
+deleted = '🗑'
+
+[directory]
+use_os_path_sep = true
+disabled = false 
+read_only = '🔒'
+read_only_style = 'red'
+home_symbol = '~'
+truncation_length = 3         # jumlah folder terakhir yang akan ditampilkan
+truncate_to_repo = false
+fish_style_pwd_dir_length = 0
