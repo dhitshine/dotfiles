@@ -4,6 +4,8 @@ return {
   -------------------------------------------------
   {
     "stevearc/conform.nvim",
+    event = { "BufReadPost", "BufNewFile" },
+    cmd = { "ConformInfo" },
     opts = require "configs.conform",
   },
 
@@ -13,6 +15,7 @@ return {
   {
     "neovim/nvim-lspconfig",
     config = function()
+      require("nvchad.configs.lspconfig").defaults()
       require "configs.lspconfig"
     end,
   },

@@ -1,5 +1,6 @@
 local options = {
   defaults = {
+    file_ignore_patterns = {},
     vimgrep_arguments = {
       "rg",
       "-L",
@@ -33,7 +34,8 @@ local options = {
   },
   pickers = {
     find_files = {
-      hidden = true;
+      hidden = true,
+      no_ignore = true,
     },
   },
 }
