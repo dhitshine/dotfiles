@@ -1,8 +1,7 @@
-
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
-$username [on](bold red) $custom [in](bold red) $directory$c$cpp$python$rust$git_branch$shell\
+$username [on](bold red) $custom [in](bold red) $directory$c$cpp$python$rust$zig$git_branch$shell\
 $package\
 $battery\
 $cmd_duration
@@ -49,7 +48,10 @@ style = "cyan bold"
 disabled = false
 
 [rust]
-format = "via [⚙️ $version](red bold)"
+format = "via [🦀 $version](red bold) "
+
+[zig]
+format = "via [⚡️ $version](red bold) "
 
 [battery]
 full_symbol = "🔋 "

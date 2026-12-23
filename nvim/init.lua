@@ -1,6 +1,7 @@
 vim.g.base46_cache = vim.fn.stdpath "data" .. "/base46/"
 vim.g.mapleader = " "
-
+-- Neovim 0.13 deprecated vim.F.if_nil (renamed to vim.nonnil); plenary still calls it.
+if vim.nonnil then vim.F.if_nil = vim.nonnil end
 -------------------------------------------------
 -- Bootstrap lazy.nvim
 -------------------------------------------------

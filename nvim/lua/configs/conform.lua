@@ -1,7 +1,7 @@
 local options = {
   formatters_by_ft = {
     lua = { "stylua" },
-    python = { "ruff" },
+    -- python = { "ruff" }
     -- css = { "prettier" },
     -- html = { "prettier" },
   },
@@ -15,7 +15,7 @@ local options = {
   format_on_save = {
     -- These options will be passed to conform.format()
     timeout_ms = 500,
-    lsp_fallback = false,
+    lsp_format = "never",
   },
 }
 

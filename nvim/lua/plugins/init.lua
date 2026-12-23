@@ -14,6 +14,7 @@ return {
   -------------------------------------------------
   {
     "neovim/nvim-lspconfig",
+    lazy = false,
     config = function()
       require("nvchad.configs.lspconfig").defaults()
       require "configs.lspconfig"
@@ -48,6 +49,7 @@ return {
   -------------------------------------------------
   {
     "andweeb/presence.nvim",
+    -- enabled = false,
     lazy = false,
     priority = 100,
     config = function()
@@ -83,6 +85,71 @@ return {
         hint_bg = "#147828",
       },
     },
+    config = function(_, opts)
+      require("error-lens").setup(opts)
+
+      local c = require("error-lens.config")
+      local sev = vim.diagnostic.severity
+      local groups = {
+        [sev.ERROR] = { "ErrorLensErrorText", "ErrorLensErrorBg" },
+        [sev.WARN]  = { "ErrorLensWarnText",  "ErrorLensWarnBg" },
+        [sev.INFO]  = { "ErrorLensInfoText",  "ErrorLensInfoBg" },
+        -- [sev.HINT]  = { "ErrorLensHintText",  "ErrorLensHintBg" },
+      }
+
+      for _, pair in pairs(groups) do
+        for _, name in ipairs(pair) do
+          local hl = vim.api.nvim_get_hl(c.namespace, { name = name })
+          if hl and not vim.tbl_isempty(hl) then
+            vim.api.nvim_set_hl(0, name, hl)
+          end
+        end
+      end
+
+      -- satu namespace extmark per namespace diagnostic,
+      -- supaya rustc dan rust-analyzer tidak saling menghapus
+      local function lens_ns(ns)
+        return vim.api.nvim_create_namespace("error_lens_ns_" .. tostring(ns or 0))
+      end
+
+      local prefix_spacing = string.rep(" ", opts.prefix or 4)
+
+      vim.diagnostic.handlers.error_lens = {
+        show = function(namespace, bufnr, diagnostics, _)
+          if not bufnr or not vim.api.nvim_buf_is_valid(bufnr) then
+            return
+          end
+          local ns = lens_ns(namespace)
+          vim.api.nvim_buf_clear_namespace(bufnr, ns, 0, -1)
+          local seen = {}
+          for _, d in ipairs(diagnostics) do
+            local g = groups[d.severity]
+            if g and d.lnum then
+              local first = not seen[d.lnum]
+              seen[d.lnum] = true
+              local msg = d.message:gsub("%s*\n%s*", " "):gsub("^%s+", ""):gsub("%s+$", "")
+              vim.api.nvim_buf_set_extmark(bufnr, ns, d.lnum, 0, {
+                hl_mode = "combine",
+                line_hl_group = g[1],
+                hl_eol = true,
+                hl_group = g[2],
+                virt_text = {
+                  { first and prefix_spacing or "" },
+                  { "  " .. msg .. "  ", g[2] },
+                },
+                priority = (5 - d.severity) * 10,
+                strict = false,
+              })
+            end
+          end
+        end,
+        hide = function(namespace, bufnr)
+          if bufnr and vim.api.nvim_buf_is_valid(bufnr) then
+            vim.api.nvim_buf_clear_namespace(bufnr, lens_ns(namespace), 0, -1)
+          end
+        end,
+      }
+    end,
   },
 
   {
