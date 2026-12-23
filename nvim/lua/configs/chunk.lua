@@ -1,17 +1,17 @@
-require("hlchunk").setup({
+require("hlchunk").setup {
   chunk = {
     enable = true,
-    style = { { fg = "#f57d21" } }, -- warna bebas
+    style = { { fg = "#f57d21" } },
   },
   indent = {
     enable = true,
-    chars = { "│" }, -- garis indent
+    chars = { "│" },
     style = { { fg = "#5c6370" } },
   },
   line_num = {
-    enable = false, -- opsional
+    enable = false,
   },
   blank = {
-    enable = false, -- opsional
+    enable = false,
   },
-})
+}

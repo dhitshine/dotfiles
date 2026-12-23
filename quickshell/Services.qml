@@ -637,7 +637,7 @@ Singleton {
     }
 
     // =========================================================================
-    // Cava Audio Visualizer (15 bars, streaming raw ASCII)
+    // Cava Audio Visualizer (12 bars, streaming raw ASCII)
     // =========================================================================
     property string cavaBars: ""
     property bool cavaActive: false

@@ -12,12 +12,11 @@ local highlights = {
   PercentageText  = { fg = "#5599e2",     bg = "#171b24" },
   TotalLineText   = { fg = "#956dca",     bg = "#171b24" },
 
-  -- WARNA DIAGNOSTIC (Saya sesuaikan agar kontras)
-  -- Menggunakan prefix 'St' agar tidak bentrok dengan tema bawaan
-  StDiagError     = { fg = "#e06c75",     bg = "#171b24" }, -- Merah
-  StDiagWarn      = { fg = "#e5c07b",     bg = "#171b24" }, -- Kuning/Orange
-  StDiagInfo      = { fg = "#61afef",     bg = "#171b24" }, -- Biru
-  StDiagHint      = { fg = "#98c379",     bg = "#171b24" }, -- Hijau
+  -- Diagnostic highlight groups prefixed with St to avoid theme collisions
+  StDiagError     = { fg = "#e06c75",     bg = "#171b24" },
+  StDiagWarn      = { fg = "#e5c07b",     bg = "#171b24" },
+  StDiagInfo      = { fg = "#61afef",     bg = "#171b24" },
+  StDiagHint      = { fg = "#98c379",     bg = "#171b24" },
 }
 
 for group, opts in pairs(highlights) do
@@ -97,7 +96,7 @@ _G.arfy_statusline = {
       R  =        { fg = "#69bfce", bg = "#171b24" },
       v  =        { fg = "#e37e4f", bg = "#171b24" },
       V  =        { fg = "#e37e4f", bg = "#171b24" },
-      [" "] =     { fg = "#e37e4f", bg = "#171b24" },
+      ["\22"] =   { fg = "#e37e4f", bg = "#171b24" },
       c  =        { fg = "#5679e3", bg = "#171b24" },
       t  =        { fg = "#5679e3", bg = "#171b24" },
     }
@@ -162,9 +161,8 @@ vim.opt.statusline = table.concat({
   "%#FileText#%t",
   "%#Separator#",
 
-  "%=", -- Tengah
+  "%=",
 
-  -- Panggil fungsi Diagnostic di sini
   "%{%v:lua.arfy_statusline.get_diagnostics()%}",
 
   "%#Separator#",

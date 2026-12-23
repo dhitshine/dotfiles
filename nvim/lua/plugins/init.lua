@@ -1,7 +1,5 @@
 return {
-  -------------------------------------------------
   -- Formatting
-  -------------------------------------------------
   {
     "stevearc/conform.nvim",
     event = { "BufReadPost", "BufNewFile" },
@@ -9,9 +7,7 @@ return {
     opts = require "configs.conform",
   },
 
-  -------------------------------------------------
   -- LSP
-  -------------------------------------------------
   {
     "neovim/nvim-lspconfig",
     lazy = false,
@@ -21,9 +17,7 @@ return {
     end,
   },
 
-  -------------------------------------------------
-  -- UI Enhancements
-  -------------------------------------------------
+  -- UI
   {
     "shellRaining/hlchunk.nvim",
     event = { "BufReadPre", "BufNewFile" },
@@ -44,12 +38,9 @@ return {
   { "nvzone/menu", lazy = true },
   { "rafamadriz/friendly-snippets", lazy = true },
 
-  -------------------------------------------------
-  -- Discord Presence
-  -------------------------------------------------
+  -- Discord Rich Presence
   {
     "andweeb/presence.nvim",
-    -- enabled = false,
     lazy = false,
     priority = 100,
     config = function()
@@ -57,9 +48,7 @@ return {
     end,
   },
 
-  -------------------------------------------------
   -- Diagnostics
-  -------------------------------------------------
   {
     "chikko80/error-lens.nvim",
     lazy = true,
@@ -88,13 +77,12 @@ return {
     config = function(_, opts)
       require("error-lens").setup(opts)
 
-      local c = require("error-lens.config")
+      local c = require "error-lens.config"
       local sev = vim.diagnostic.severity
       local groups = {
         [sev.ERROR] = { "ErrorLensErrorText", "ErrorLensErrorBg" },
-        [sev.WARN]  = { "ErrorLensWarnText",  "ErrorLensWarnBg" },
-        [sev.INFO]  = { "ErrorLensInfoText",  "ErrorLensInfoBg" },
-        -- [sev.HINT]  = { "ErrorLensHintText",  "ErrorLensHintBg" },
+        [sev.WARN] = { "ErrorLensWarnText", "ErrorLensWarnBg" },
+        [sev.INFO] = { "ErrorLensInfoText", "ErrorLensInfoBg" },
       }
 
       for _, pair in pairs(groups) do
@@ -106,8 +94,7 @@ return {
         end
       end
 
-      -- satu namespace extmark per namespace diagnostic,
-      -- supaya rustc dan rust-analyzer tidak saling menghapus
+      -- Use one extmark namespace per diagnostic source so rustc and rust-analyzer do not clear each other.
       local function lens_ns(ns)
         return vim.api.nvim_create_namespace("error_lens_ns_" .. tostring(ns or 0))
       end
@@ -152,19 +139,7 @@ return {
     end,
   },
 
-  {
-    "rachartier/tiny-inline-diagnostic.nvim",
-    event = "VeryLazy",
-    enabled = false,
-    priority = 1000,
-    config = function()
-      require "configs.inline"
-    end,
-  },
-
-  -------------------------------------------------
   -- Auto-save
-  -------------------------------------------------
   {
     "Pocco81/auto-save.nvim",
     lazy = true,
@@ -173,9 +148,7 @@ return {
     end,
   },
 
-  -------------------------------------------------
   -- Telescope
-  -------------------------------------------------
   {
     "nvim-telescope/telescope.nvim",
     dependencies = { "nvim-treesitter/nvim-treesitter" },
@@ -188,10 +161,11 @@ return {
     end,
   },
 
+  -- Treesitter
   {
-    'nvim-treesitter/nvim-treesitter',
-    branch = 'main',
-    build = ':TSUpdate',
+    "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    build = ":TSUpdate",
     lazy = false,
   },
 }

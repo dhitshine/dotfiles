@@ -84,10 +84,10 @@ deleted = '🗑'
 
 [directory]
 use_os_path_sep = true
-disabled = false 
+disabled = false
 read_only = '🔒'
 read_only_style = 'red'
 home_symbol = '~'
-truncation_length = 3         # jumlah folder terakhir yang akan ditampilkan
+truncation_length = 3
 truncate_to_repo = false
 fish_style_pwd_dir_length = 0
